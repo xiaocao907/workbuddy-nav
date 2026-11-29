@@ -7,15 +7,20 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b1020">
 
-  <!-- 社交分享卡片：绑定独立域名后，把 og:url 换成真实域名即可 -->
+  <!-- 社交分享卡片：绑定独立域名后，把 og:url 与 og:image 的域名换成真实域名即可 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkBuddy 功能站点导航">
   <meta property="og:title" content="WorkBuddy 功能站点导航">
   <meta property="og:description" content="汇总所有对外发布的工具型网站，支持搜索、分类与状态筛选。">
   <meta property="og:url" content="https://xiaocao907.github.io/workbuddy-nav/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://xiaocao907.github.io/workbuddy-nav/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorkBuddy 功能站点导航">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WorkBuddy 功能站点导航">
   <meta name="twitter:description" content="汇总所有对外发布的工具型网站，支持搜索、分类与状态筛选。">
+  <meta name="twitter:image" content="https://xiaocao907.github.io/workbuddy-nav/assets/og-image.png">
 
   <!-- 内联 SVG favicon：避免额外文件请求与 404 -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236366f1'/%3E%3Cpath d='M18 20h28M18 32h20M18 44h24' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -62,6 +67,11 @@
     </header>
 
     <main class="main-content" id="mainContent">
+      <section class="intro-strip" aria-label="导航页简介">
+        <p class="intro-line" id="introLine">所有能用的工具，都在这里</p>
+        <p class="intro-meta"><span id="introStats"></span><span class="intro-sep">·</span>最近更新 <time id="introUpdated"></time></p>
+      </section>
+
       <section class="filters" aria-label="筛选条件">
         <div class="filter-row">
           <span class="filter-label">状态</span>
@@ -90,6 +100,11 @@
         <p>换一个关键词，或清除筛选条件试试。</p>
         <button type="button" class="primary-btn" id="emptyReset">清除筛选</button>
       </div>
+
+      <section class="about-panel" aria-label="关于本站">
+        <h2>关于本站</h2>
+        <p id="aboutText"></p>
+      </section>
     </main>
 
     <footer class="site-footer">
