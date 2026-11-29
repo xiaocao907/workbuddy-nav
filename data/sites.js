@@ -22,6 +22,9 @@
  *   - featured 是否置顶（true/false，可选）
  *   - note     备注（维护中/下线时显示，可写替代站点）
  *   - updated  最近更新日期 YYYY-MM-DD（可选）
+ *   - health   链接健康检查状态（由脚本自动写入，无需手动维护）
+ *              status: ok/fail/unchecked，lastChecked: 检查日期，detail: 详情
+ *              每周一由 GitHub Actions 自动检查；fail 不代表已下线，需人工确认
  *
  *  保存后刷新页面即可生效，无需构建。
  * ============================================================
@@ -51,7 +54,12 @@ window.NAV_DATA = {
       ],
       "status": "online",
       "featured": true,
-      "updated": "2026-11-29"
+      "updated": "2026-11-29",
+      "health": {
+        "status": "ok",
+        "lastChecked": "2026-11-29",
+        "detail": "HTTP 200 · 2026-11-29 22:10 CST"
+      }
     }
   ],
   "changelog": [
