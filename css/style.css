@@ -527,6 +527,33 @@ a {
 .badge-github { color: var(--github); background: var(--github-bg); }
 .badge-other { color: var(--other); background: var(--other-bg); }
 
+/* 链接健康状态徽章 */
+.badge-health { cursor: help; }
+.badge-health-ok { color: var(--online); background: var(--online-bg); }
+.badge-health-fail { color: #e05252; background: rgba(224, 82, 82, 0.13); }
+.badge-health-unchecked { color: var(--offline); background: var(--offline-bg); }
+[data-theme="light"] .badge-health-fail { color: #c62828; background: rgba(198, 40, 40, 0.1); }
+
+/* 卡片链接异常时的视觉提示 */
+.card.has-health-fail { border-left: 3px solid #e05252; }
+[data-theme="light"] .card.has-health-fail { border-left-color: #c62828; }
+
+/* 关键词标签 */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.card-tag {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
 .card-desc {
   margin: 14px 0 0;
   color: var(--text-muted);
