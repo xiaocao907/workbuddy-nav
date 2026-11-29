@@ -26,7 +26,16 @@ css/style.css       样式（深色 / 浅色主题）
 js/app.js           搜索、筛选、渲染逻辑
 data/sites.js       站点数据 —— 日常只改这个文件
 assets/og-image.png 社交分享缩略图（1200×630）
+scripts/health_check.py  链接健康检查脚本
+.github/workflows/health-check.yml  每周定时检查工作流
 ```
+
+### 链接健康检查（自动）
+
+- **频率**：每周一北京时间 09:00，GitHub Actions 自动探测所有上线站点的链接，也可在仓库 Actions 页面手动触发。
+- **结果**：写入每个站点的 `health` 字段（正常 / 异常 / 未检查），卡片上显示徽章；异常站点的链接会在工作运行摘要里列出。
+- **重要**：`fail` 只表示「本次探测未得到成功响应」，**不代表站点已下线**。可能是网络抖动、临时维护或分享链接过期。请人工确认后再决定是否把 `status` 改为 `offline`，脚本不会自动下线任何站点。
+- **本地手动检查**：`python scripts/health_check.py --dry-run`（只看结果不改文件），去掉 `--dry-run` 则写回数据文件。
 
 页面门面说明：
 
@@ -94,6 +103,7 @@ note: "已由「新工具名称」替代"
 | `featured` | 否 | `true` 置顶推荐 |
 | `note` | 否 | 维护中 / 下线时的说明 |
 | `updated` | 否 | 更新日期 `YYYY-MM-DD` |
+| `health` | 自动 | 链接检查状态，由脚本写入，无需手动维护 |
 
 ## 使用说明
 
