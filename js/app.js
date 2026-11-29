@@ -18,6 +18,10 @@
     brandName: byId('brandName'),
     brandTagline: byId('brandTagline'),
     siteCount: byId('siteCount'),
+    introLine: byId('introLine'),
+    introStats: byId('introStats'),
+    introUpdated: byId('introUpdated'),
+    aboutText: byId('aboutText'),
     themeToggle: byId('themeToggle'),
     themeIcon: byId('themeIcon'),
     searchForm: byId('searchForm'),
@@ -107,12 +111,27 @@
         els.brandTagline.textContent = data.brand.tagline;
       }
     }
+    var total = data.sites.length;
+    var onlineCount = data.sites.filter(function (s) {
+      return s.status === 'online';
+    }).length;
     if (els.siteCount) {
-      var total = data.sites.length;
-      var onlineCount = data.sites.filter(function (s) {
-        return s.status === 'online';
-      }).length;
       els.siteCount.textContent = total + ' 个站点 · ' + onlineCount + ' 个可用';
+    }
+    if (els.introStats) {
+      els.introStats.textContent = '已收录 ' + total + ' 个工具，其中 ' + onlineCount + ' 个可直接使用';
+    }
+    if (els.introUpdated) {
+      var logs = Array.isArray(data.changelog) ? data.changelog : [];
+      var latestDate = logs.length > 0 && logs[0].date ? logs[0].date : '—';
+      els.introUpdated.textContent = latestDate;
+      els.introUpdated.setAttribute('datetime', latestDate === '—' ? '' : latestDate);
+    }
+    if (els.aboutText) {
+      var about = data.brand && typeof data.brand.about === 'string' && data.brand.about.trim() !== ''
+        ? data.brand.about
+        : '本站汇总 WorkBuddy 对外发布的功能型网站，所有站点信息由维护者统一更新。若发现链接失效，请联系维护者。';
+      els.aboutText.textContent = about;
     }
   }
 
