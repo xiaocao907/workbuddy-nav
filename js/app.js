@@ -57,6 +57,11 @@
     github: 'GitHub',
     other: '其他'
   };
+  var HEALTH_LABEL = {
+    ok: '链接正常',
+    fail: '链接异常',
+    unchecked: '未检查'
+  };
 
   // 默认只展示上线站点；维护中/已下线可通过筛选查看
   var state = {
@@ -315,6 +320,9 @@
     if (site.status === 'offline') {
       card.classList.add('is-offline');
     }
+    if (site.health && site.health.status === 'fail') {
+      card.classList.add('has-health-fail');
+    }
 
     // 顶部：标题 + 徽章
     var top = document.createElement('div');
@@ -353,6 +361,17 @@
       catBadge.textContent = site.category;
       badges.appendChild(catBadge);
     }
+    // 健康状态徽章：仅在有 health 字段时显示，兼容旧数据
+    if (site.health && typeof site.health === 'object' && site.health.status) {
+      var h = site.health.status;
+      var healthBadge = document.createElement('span');
+      healthBadge.className = 'badge badge-health badge-health-' + h;
+      healthBadge.textContent = HEALTH_LABEL[h] || h;
+      if (site.health.detail) {
+        healthBadge.title = site.health.detail;
+      }
+      badges.appendChild(healthBadge);
+    }
     card.appendChild(badges);
 
     // 描述
@@ -360,6 +379,19 @@
     desc.className = 'card-desc';
     desc.textContent = site.desc || '';
     card.appendChild(desc);
+
+    // 关键词标签：便于访客扫读判断是否相关
+    if (Array.isArray(site.tags) && site.tags.length > 0) {
+      var tags = document.createElement('div');
+      tags.className = 'card-tags';
+      site.tags.forEach(function (tag) {
+        var chip = document.createElement('span');
+        chip.className = 'card-tag';
+        chip.textContent = String(tag);
+        tags.appendChild(chip);
+      });
+      card.appendChild(tags);
+    }
 
     // 备注（维护中 / 已下线时显示）
     if (site.note && site.status !== 'online') {
