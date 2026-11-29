@@ -2,7 +2,8 @@
 
 一个用于汇总、管理和对外分享功能型网站的静态导航页。支持搜索、分类、来源与状态筛选。
 
-**当前访问地址**：https://workbuddy-nav.app.workbuddy.host/?sharecode=SAIZ456I72
+**正式入口（GitHub Pages）**：https://xiaocao907.github.io/workbuddy-nav/
+**备用入口（WorkBuddy 发布）**：https://workbuddy-nav.app.workbuddy.host/?sharecode=SAIZ456I72
 
 ## 一句话同步（推荐用法）
 
@@ -15,7 +16,7 @@
 
 也可以说「下线导航页里的某站点」「更新导航页里的某站点」。这条能力由用户级 Skill `workbuddy-nav-publish` 提供，在任何项目工作区都可用。
 
-> GitHub 连接器重新授权后，可切换为 GitHub Pages + 独立域名入口；切换方式见文末。
+> 一句话同步默认走 GitHub Pages 通道：把更新后的 `data/sites.js` 推送到 GitHub 仓库，Pages 自动构建上线。若 GitHub 令牌失效，会自动降级到 WorkBuddy 发布通道。
 
 ## 文件结构
 
@@ -95,17 +96,18 @@ note: "已由「新工具名称」替代"
 - **快捷键**：按 `/` 快速聚焦搜索框。
 - **主题**：右上角按钮切换明暗，偏好会保存在本地浏览器。
 
-## 切换到 GitHub Pages + 独立域名
+## GitHub Pages 与独立域名
 
-GitHub 连接器重新授权（需授予仓库读写权限）后执行：
+GitHub Pages 已开启，仓库 `xiaocao907/workbuddy-nav` 的 `main` 分支根目录为站点源，正式地址 `https://xiaocao907.github.io/workbuddy-nav/`。
 
-1. 创建公开仓库 `workbuddy-nav`（GitHub Pages 免费版要求公开仓库）。
-2. 把本项目全部文件上传到仓库根目录（`index.html`、`css/`、`js/`、`data/`、`README.md`）。
-3. 仓库 Settings → Pages → Source 选择 `main` 分支根目录，保存。
-4. 自定义域名：在仓库根目录新建 `CNAME` 文件，内容为你的域名（如 `nav.example.com`，不要带 `https://`）；再到域名 DNS 设置添加一条 `CNAME` 记录指向 `<用户名>.github.io`。
-5. 把 `index.html` 中 `og:url` 改成真实域名，提交。
-6. 确认 HTTPS 已启用（GitHub Pages 会自动签发证书）。
-7. 告诉 WorkBuddy「切到 GitHub Pages」，后续一句话同步会走 GitHub 通道。
+**一句话同步如何推送**：系统使用细粒度 PAT（仅授权 `workbuddy-nav` 仓库的 Contents 读写）通过 GitHub API 更新 `data/sites.js`，Pages 自动构建；不需要你手动上传文件。令牌存在环境变量中，不写入项目文件。
+
+### 绑定独立域名（需要你操作）
+
+1. 在域名服务商的 DNS 设置添加一条 `CNAME` 记录：主机填 `nav`（或你想用的子域名），值填 `xiaocao907.github.io`。
+2. 打开 https://github.com/xiaocao907/workbuddy-nav/settings/pages ，在「自定义域」输入框填你的完整域名（如 `nav.example.com`），点保存。GitHub 会自动在仓库根目录创建 `CNAME` 文件。
+3. 把 `index.html` 中 `og:url` 改成真实域名并提交。
+4. 勾选「强制 HTTPS」，GitHub Pages 会自动签发证书（通常几分钟内生效）。
 
 **注意**：GitHub Pages 构建需要几十秒到几分钟；上线后请用真实域名复核链接是否可访问。
 
@@ -114,5 +116,5 @@ GitHub 连接器重新授权（需授予仓库读写权限）后执行：
 - **页面空白**：`data/sites.js` 语法错误（多半是少逗号或引号没闭合），用浏览器控制台查看报错。
 - **本地打开搜索正常但数据不加载**：确认是用 `<script>` 引入的 `data/sites.js`，不要改成 `fetch()` 加载 JSON（`file://` 协议下会被 CORS 拦截）。
 - **改了数据线上没变化**：浏览器缓存，强制刷新（Ctrl+F5）；CDN 托管则需刷新 CDN 缓存。
-- **一句话同步后线上没更新**：确认当前发布通道。WorkBuddy 通道需重新发布才会更新；GitHub 通道需确认连接器有写入权限且 Pages 构建完成。
-- **GitHub 写入报 403 / 401**：连接器权限不足，去连接器管理页重新授权并确认授予仓库读写权限。
+- **一句话同步后线上没更新**：GitHub Pages 通道需等待几十秒到几分钟构建；可检查仓库 `data/sites.js` 是否已更新来区分是「推送失败」还是「构建延迟」。
+- **GitHub 写入报 403 / 401**：细粒度 PAT 过期或权限不足。重新生成令牌（仅勾选 `workbuddy-nav` 仓库 + Contents 读写）并发给 WorkBuddy 更新环境变量。
