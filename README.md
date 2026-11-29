@@ -25,7 +25,14 @@ index.html          页面结构
 css/style.css       样式（深色 / 浅色主题）
 js/app.js           搜索、筛选、渲染逻辑
 data/sites.js       站点数据 —— 日常只改这个文件
+assets/og-image.png 社交分享缩略图（1200×630）
 ```
+
+页面门面说明：
+
+- **首屏简介条**：显示收录数量、可用数量与最近更新日期（日期自动取 `changelog` 第一条）。
+- **关于本站**：文案来自 `data/sites.js` 的 `brand.about` 字段，可直接修改。
+- **社交分享卡片**：`index.html` 中的 `og:image` / `twitter:image` 指向 `assets/og-image.png`，微信、飞书等分享时会显示缩略图。
 
 ## 日常维护：只改 `data/sites.js`
 
@@ -106,7 +113,7 @@ GitHub Pages 已开启，仓库 `xiaocao907/workbuddy-nav` 的 `main` 分支根�
 
 1. 在域名服务商的 DNS 设置添加一条 `CNAME` 记录：主机填 `nav`（或你想用的子域名），值填 `xiaocao907.github.io`。
 2. 打开 https://github.com/xiaocao907/workbuddy-nav/settings/pages ，在「自定义域」输入框填你的完整域名（如 `nav.example.com`），点保存。GitHub 会自动在仓库根目录创建 `CNAME` 文件。
-3. 把 `index.html` 中 `og:url` 改成真实域名并提交。
+3. 把 `index.html` 中 `og:url` 和 `og:image` / `twitter:image` 的域名部分改成真实域名并提交（缩略图文件本身不用改）。
 4. 勾选「强制 HTTPS」，GitHub Pages 会自动签发证书（通常几分钟内生效）。
 
 **注意**：GitHub Pages 构建需要几十秒到几分钟；上线后请用真实域名复核链接是否可访问。
