@@ -34,106 +34,6 @@ window.NAV_DATA = {
   },
   "sites": [
     {
-      "id": "demo-dashboard",
-      "name": "经营数据看板",
-      "desc": "汇总各业务线核心指标，支持按周期查看趋势与导出报表",
-      "url": "https://example.com/dashboard",
-      "source": "workbuddy",
-      "category": "数据分析",
-      "tags": [
-        "看板",
-        "报表",
-        "指标",
-        "数据"
-      ],
-      "status": "online",
-      "featured": true,
-      "updated": "2026-11-28"
-    },
-    {
-      "id": "demo-writer",
-      "name": "AI 文案助手",
-      "desc": "根据产品卖点生成多版本营销文案，支持小红书 / 公众号语气切换",
-      "url": "https://example.com/writer",
-      "source": "workbuddy",
-      "category": "内容创作",
-      "tags": [
-        "文案",
-        "写作",
-        "营销",
-        "公众号"
-      ],
-      "status": "online",
-      "featured": true,
-      "updated": "2026-11-26"
-    },
-    {
-      "id": "demo-image",
-      "name": "商品图生成器",
-      "desc": "上传商品图自动换背景、生成场景图，批量导出电商主图",
-      "url": "https://example.com/image-studio",
-      "source": "github",
-      "category": "内容创作",
-      "tags": [
-        "图片",
-        "主图",
-        "背景",
-        "电商"
-      ],
-      "status": "online",
-      "featured": false,
-      "updated": "2026-11-25"
-    },
-    {
-      "id": "demo-collapse",
-      "name": "旧版报表工具",
-      "desc": "早期报表页面，功能已迁移到经营数据看板",
-      "url": "https://example.com/old-report",
-      "source": "github",
-      "category": "数据分析",
-      "tags": [
-        "报表",
-        "旧版"
-      ],
-      "status": "offline",
-      "featured": false,
-      "note": "已停止维护，请使用「经营数据看板」",
-      "updated": "2026-10-12"
-    },
-    {
-      "id": "demo-checkin",
-      "name": "团队签到统计",
-      "desc": "每日签到记录与月度出勤汇总，支持导出 Excel",
-      "url": "https://example.com/checkin",
-      "source": "workbuddy",
-      "category": "团队协作",
-      "tags": [
-        "签到",
-        "考勤",
-        "统计"
-      ],
-      "status": "maintenance",
-      "featured": false,
-      "note": "正在迁移数据源，预计本周恢复",
-      "updated": "2026-11-20"
-    },
-    {
-      "id": "demo-links",
-      "name": "短链生成器",
-      "desc": "把长链接转成短链，带点击次数统计",
-      "url": "https://example.com/short-link",
-      "source": "github",
-      "category": "实用工具",
-      "tags": [
-        "短链",
-        "链接",
-        "统计"
-      ],
-      "status": "online",
-      "featured": false,
-      "updated": "2026-11-18"
-    },
-    {
       "id": "skincare-selection-tool",
       "name": "跨境护肤品选品决策看板",
       "desc": "跨境电商护肤品选品分析：竞品销量与品牌份额、关键词布局与需供比，辅助判断上架优先级。",
@@ -154,6 +54,10 @@ window.NAV_DATA = {
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-29",
+      "text": "清理 6 个示例站点，仅保留真实收录的站点"
+    },
     {
       "date": "2026-11-29",
       "text": "新增「跨境护肤品选品决策看板」"
