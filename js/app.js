@@ -301,6 +301,61 @@
   }
 
   /* ---------- 卡片渲染（全部用 textContent，避免 HTML 注入） ---------- */
+  /* ---------- 站点图标：域名 favicon + 首字母兜底 ---------- */
+  // 从 URL 提取主机名，去掉 www. 前缀；无效 URL 返回空串
+  function getHostname(url) {
+    if (typeof url !== 'string' || url.indexOf('http') !== 0) {
+      return '';
+    }
+    try {
+      var host = new URL(url).hostname.toLowerCase();
+      return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    } catch (err) {
+      return '';
+    }
+  }
+
+  // 图标加载失败时，用站点名首字符生成占位图标（不依赖外部服务）
+  function showFaviconFallback(holder, name) {
+    if (!holder) {
+      return;
+    }
+    holder.replaceChildren();
+    var letter = document.createElement('span');
+    letter.className = 'favicon-letter';
+    var text = (name || '?').trim();
+    letter.textContent = text.charAt(0).toUpperCase() || '?';
+    holder.appendChild(letter);
+  }
+
+  function makeFavicon(site) {
+    var holder = document.createElement('span');
+    holder.className = 'card-favicon';
+    holder.setAttribute('aria-hidden', 'true');
+
+    var host = getHostname(site.url);
+    if (host === '') {
+      showFaviconFallback(holder, site.name);
+      return holder;
+    }
+
+    var img = document.createElement('img');
+    img.className = 'favicon-img';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.width = 20;
+    img.height = 20;
+    img.referrerPolicy = 'no-referrer';
+    // 出错时立即替换为占位，避免显示破图
+    img.addEventListener('error', function () {
+      showFaviconFallback(holder, site.name);
+    });
+    // DuckDuckGo 图标服务：按域名取站点真实 favicon，无需 key
+    img.src = 'https://icons.duckduckgo.com/ip3/' + encodeURIComponent(host) + '.ico';
+    holder.appendChild(img);
+    return holder;
+  }
+
   function makeBadge(text, variant) {
     var span = document.createElement('span');
     span.className = 'badge badge-' + variant;
@@ -329,6 +384,9 @@
     top.className = 'card-top';
     var titleWrap = document.createElement('div');
     titleWrap.className = 'card-title-wrap';
+
+    // 站点图标：真实 favicon 或首字母占位
+    titleWrap.appendChild(makeFavicon(site));
 
     var title = document.createElement('h2');
     title.className = 'card-title';
