@@ -1,16 +1,18 @@
 name: 站点链接健康检查
 
+# 每周一北京时间 09:00（UTC 01:00）自动探测所有站点链接
 on:
   schedule:
     - cron: '0 1 * * 1'
-  workflow_dispatch:
+  workflow_dispatch:  # 允许在 GitHub 网页手动触发
 
+# 避免多个检查任务并发写同一文件
 concurrency:
   group: health-check
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: write  # 仅需要写仓库文件，不动其他权限
 
 jobs:
   check:
@@ -41,7 +43,8 @@ jobs:
           raw = os.environ['HEALTH_RESULT']
           d = json.loads(raw)
           lines = [
-              '## 站点链接健康检查', '',
+              '## 站点链接健康检查',
+              '',
               '- 检查时间：{}'.format(d['checkedAt']),
               '- 站点总数：{}'.format(d['total']),
               '- 正常：{}'.format(d['okCount']),
@@ -54,7 +57,8 @@ jobs:
               lines.append('| 站点 | 链接 | 原因 |')
               lines.append('|------|------|------|')
               for r in d['failed']:
-                  lines.append('| {} | {} | {} |'.format(r['name'], r.get('url', ''), r.get('detail', '')))
+                  lines.append('| {} | {} | {} |'.format(
+                      r['name'], r.get('url', ''), r.get('detail', '')))
               lines.append('')
               lines.append('> 提示：异常不代表已下线，可能是网络抖动或临时维护。请人工确认后再修改 `status`。')
           else:
@@ -76,3 +80,98 @@ jobs:
           git add data/sites.js
           git commit -m "chore: 每周链接健康检查自动更新 $(date -u +%Y-%m-%d)"
           git push
+
+      # 每次运行都发邮件（不管检查结果有没有变化）。
+      # 凭据全部走 Secrets：没配置就自动跳过，不会让工作流变红。
+      - name: 发送邮件通知
+        env:
+          HEALTH_RESULT: ${{ steps.health.outputs.result }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_SMTP_HOST: ${{ secrets.MAIL_SMTP_HOST }}
+        run: |
+          python - <<'PY'
+          import os, json, html, smtplib, ssl
+
+          user = os.environ.get('MAIL_USER', '').strip()
+          pwd = os.environ.get('MAIL_PASSWORD', '').strip()
+          to = os.environ.get('MAIL_TO', '').strip() or user
+          if not user or not pwd:
+              print('未配置 MAIL_USER / MAIL_PASSWORD，跳过邮件通知。')
+              raise SystemExit(0)
+
+          d = json.loads(os.environ['HEALTH_RESULT'])
+          ok, fail, total = d['okCount'], d['failCount'], d['total']
+
+          # 根据发件邮箱自动推断 SMTP 主机；QQ / 163 / Gmail 等主流邮箱可直接用
+          host = os.environ.get('MAIL_SMTP_HOST', '').strip()
+          if not host:
+              domain = user.split('@')[-1].lower() if '@' in user else ''
+              host = {
+                  'qq.com': 'smtp.qq.com',
+                  'foxmail.com': 'smtp.qq.com',
+                  '163.com': 'smtp.163.com',
+                  '126.com': 'smtp.126.com',
+                  'gmail.com': 'smtp.gmail.com',
+                  'outlook.com': 'smtp.office365.com',
+                  'hotmail.com': 'smtp.office365.com',
+              }.get(domain, 'smtp.qq.com')
+          port = 587 if host in ('smtp.gmail.com', 'smtp.office365.com') else 465
+
+          failed = d.get('failed', [])
+          rows = ''.join(
+              '<tr><td>{}</td><td><a href="{}">{}</a></td><td>{}</td></tr>'.format(
+                  html.escape(r['name']), html.escape(r.get('url', '')),
+                  html.escape(r.get('url', '')), html.escape(r.get('detail', '')))
+              for r in failed
+          )
+          if fail:
+              failed_block = (
+                  '<h3 style="color:#c62828">异常站点（需人工确认是否下线）</h3>'
+                  '<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse">'
+                  '<tr style="background:#f5f5f5"><th>站点</th><th>链接</th><th>原因</th></tr>'
+                  + rows + '</table>'
+                  '<p style="color:#888;font-size:12px">异常只表示本次探测未成功，不代表站点已下线。'
+                  '请人工确认后再决定是否修改 status。</p>'
+              )
+          else:
+              failed_block = '<p style="color:#0a7d4f">本次全部站点正常。</p>'
+
+          server_url = os.environ.get('GITHUB_SERVER_URL', 'https://github.com')
+          repo = os.environ.get('GITHUB_REPOSITORY', '')
+          run_id = os.environ.get('GITHUB_RUN_ID', '')
+          run_url = '{}/{}/actions/runs/{}'.format(server_url, repo, run_id)
+
+          body = (
+              '<div style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;max-width:680px">'
+              '<h2>WorkBuddy 导航页 · 站点链接健康检查</h2>'
+              '<p>检查时间：{}<br>站点总数：{} ｜ 正常：<b style="color:#0a7d4f">{}</b> ｜ 异常：<b style="color:#c62828">{}</b></p>'
+              '{}'
+              '<p style="margin-top:24px"><a href="{}">在 GitHub 查看完整运行报告 →</a></p>'
+              '<p style="color:#999;font-size:12px">本邮件由 GitHub Actions 自动发送，无需回复。</p>'
+              '</div>'
+          ).format(d['checkedAt'], total, ok, fail, failed_block, run_url)
+
+          mark = '异常' if fail else '正常'
+          subject = '[{}] 站点链接检查：正常 {} / 异常 {} · {}'.format(mark, ok, fail, d['checkedAt'])
+
+          from email.mime.text import MIMEText
+          from email.header import Header
+          msg = MIMEText(body, 'html', 'utf-8')
+          msg['Subject'] = Header(subject, 'utf-8')
+          msg['From'] = user
+          msg['To'] = to
+
+          context = ssl.create_default_context()
+          if port == 465:
+              with smtplib.SMTP_SSL(host, port, context=context) as s:
+                  s.login(user, pwd)
+                  s.sendmail(user, [to], msg.as_string())
+          else:
+              with smtplib.SMTP(host, port) as s:
+                  s.starttls(context=context)
+                  s.login(user, pwd)
+                  s.sendmail(user, [to], msg.as_string())
+          print('邮件已发送至', to)
+          PY
