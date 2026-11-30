@@ -1,0 +1,78 @@
+name: 站点链接健康检查
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 运行健康检查
+        id: health
+        run: |
+          python scripts/health_check.py --timeout 15 > health-result.json
+          echo "result<<EOF" >> $GITHUB_OUTPUT
+          cat health-result.json >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+          rm -f health-result.json
+
+      - name: 写入运行摘要
+        run: |
+          python - <<'PY'
+          import json, os
+          raw = os.environ['HEALTH_RESULT']
+          d = json.loads(raw)
+          lines = [
+              '## 站点链接健康检查', '',
+              '- 检查时间：{}'.format(d['checkedAt']),
+              '- 站点总数：{}'.format(d['total']),
+              '- 正常：{}'.format(d['okCount']),
+              '- 异常：{}'.format(d['failCount']),
+              '',
+          ]
+          if d['failed']:
+              lines.append('### 异常站点（需人工确认是否下线）')
+              lines.append('')
+              lines.append('| 站点 | 链接 | 原因 |')
+              lines.append('|------|------|------|')
+              for r in d['failed']:
+                  lines.append('| {} | {} | {} |'.format(r['name'], r.get('url', ''), r.get('detail', '')))
+              lines.append('')
+              lines.append('> 提示：异常不代表已下线，可能是网络抖动或临时维护。请人工确认后再修改 `status`。')
+          else:
+              lines.append('全部站点正常。')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('\n'.join(lines) + '\n')
+          PY
+        env:
+          HEALTH_RESULT: ${{ steps.health.outputs.result }}
+
+      - name: 提交检查结果
+        run: |
+          if git diff --quiet; then
+            echo "无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/sites.js
+          git commit -m "chore: 每周链接健康检查自动更新 $(date -u +%Y-%m-%d)"
+          git push
