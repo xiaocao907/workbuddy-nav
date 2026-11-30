@@ -223,7 +223,9 @@ def main():
         "failed": failed,
         "results": results
     }
-    sys.stdout.write(json.dumps(output, ensure_ascii=False))
+    # 末尾必须带换行：GitHub Actions 通过 heredoc 读取 stdout 写入 $GITHUB_OUTPUT，
+    # 结束分隔符 EOF 必须独占一行，否则报 "Matching delimiter not found 'EOF'" 导致步骤失败。
+    sys.stdout.write(json.dumps(output, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
