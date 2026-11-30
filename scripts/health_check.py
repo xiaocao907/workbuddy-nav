@@ -196,20 +196,16 @@ def main():
     failed = [r for r in results if r.get("status") == "fail"]
     ok = [r for r in results if r.get("status") == "ok"]
 
-    # 追加变更记录：仅当有站点状态变化，或有失效站点时记录，避免每周刷屏
-    changelog = data.get("changelog")
-    if not isinstance(changelog, list):
-        changelog = []
-        data["changelog"] = changelog
-    if changed:
-        summary = "链接健康检查：{} 个正常，{} 个异常".format(len(ok), len(failed))
-        if failed:
-            summary += "（" + "、".join(r["name"] for r in failed[:3]) + "）"
-        changelog.insert(0, {"date": today, "text": summary})
+    # 注意：健康检查【不写入 changelog】。
+    # changelog 只记录人工的内容变更，首页「最近更新」取 changelog[0].date，
+    # 若每周自动插入健康检查记录，会把真实的「最近更新」日期覆盖成检查日期。
+    # 检查结果已完整保存在每个站点的 health 字段与 Actions 运行摘要中。
 
     new_text = prefix + json.dumps(data, ensure_ascii=False, indent=2) + suffix
     if not args.dry_run and new_text != text:
-        with open(args.sites, "w", encoding="utf-8") as f:
+        # 强制 LF 换行，跨平台一致：Windows 本地与 Linux Actions 写出的字节完全相同，
+        # 否则 CRLF/LF 互转会让整个文件每周都显示为全量改动（83+/79-）。
+        with open(args.sites, "w", encoding="utf-8", newline="\n") as f:
             f.write(new_text)
 
     output = {
