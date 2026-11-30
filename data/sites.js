@@ -57,12 +57,16 @@ window.NAV_DATA = {
       "updated": "2026-11-29",
       "health": {
         "status": "ok",
-        "lastChecked": "2026-11-29",
-        "detail": "HTTP 200 · 2026-11-29 22:10 CST"
+        "lastChecked": "2026-11-30",
+        "detail": "HTTP 200 · 2026-11-30 21:33 CST"
       }
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "text": "链接健康检查：1 个正常，0 个异常"
+    },
     {
       "date": "2026-11-29",
       "text": "清理 6 个示例站点，仅保留真实收录的站点"
