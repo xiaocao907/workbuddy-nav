@@ -89,7 +89,7 @@
     } catch (err) {
       saved = null; // 隐私模式下 localStorage 可能不可用，静默降级
     }
-    applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+    applyTheme(saved === 'light' || saved === 'dark' ? saved : 'light');
   }
 
   if (els.themeToggle) {
