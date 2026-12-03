@@ -144,7 +144,7 @@
     if (els.aboutText) {
       var about = data.brand && typeof data.brand.about === 'string' && data.brand.about.trim() !== ''
         ? data.brand.about
-        : '本站汇总 WorkBuddy 对外发布的功能型网站，所有站点信息由维护者统一更新。若发现链接失效，请联系维护者。';
+        : '本站汇总 小草兔斯基 对外发布的功能型网站，所有站点信息由维护者统一更新。若发现链接失效，请联系维护者：907162145@qq.com';
       els.aboutText.textContent = about;
     }
   }
