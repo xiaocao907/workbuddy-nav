@@ -1,5 +1,5 @@
 /* ============================================================
-   WorkBuddy 功能站点导航 —— 样式
+   小草兔斯基个人功能站点导航 —— 样式
    默认深色主题，支持切换到浅色；所有颜色通过 CSS 变量管理
    ============================================================ */
 
@@ -471,33 +471,6 @@ a {
   flex-wrap: wrap;
 }
 
-/* 站点图标：真实 favicon 或首字母占位 */
-.card-favicon {
-  flex: 0 0 auto;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: var(--accent-soft);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  vertical-align: middle;
-}
-.favicon-img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  display: block;
-}
-.favicon-letter {
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1;
-  user-select: none;
-}
-
 .card-title {
   margin: 0;
   font-size: 1.08rem;
@@ -687,36 +660,6 @@ a {
   border-top: 1px solid var(--border);
   color: var(--text-faint);
   font-size: 0.82rem;
-}
-
-.changelog summary {
-  cursor: pointer;
-  color: var(--text-muted);
-  padding: 4px 0;
-  list-style-position: inside;
-}
-
-.changelog summary:hover {
-  color: var(--text);
-}
-
-.changelog-count {
-  opacity: 0.6;
-}
-
-.changelog ul {
-  margin: 12px 0 0;
-  padding-left: 20px;
-  list-style: disc;
-}
-
-.changelog li {
-  margin: 5px 0;
-}
-
-.changelog li time {
-  color: var(--text-faint);
-  margin-right: 8px;
 }
 
 .footer-note {
