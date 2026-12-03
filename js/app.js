@@ -127,8 +127,17 @@
       els.introStats.textContent = '已收录 ' + total + ' 个工具，其中 ' + onlineCount + ' 个可直接使用';
     }
     if (els.introUpdated) {
-      var logs = Array.isArray(data.changelog) ? data.changelog : [];
-      var latestDate = logs.length > 0 && logs[0].date ? logs[0].date : '—';
+      // 取所有站点 updated 的最大值作为「最近更新」，只有站点都没填时才回退到 changelog。
+      // 这样字段始终反映真实内容变更，而不是维护动作（如清理示例站点）。
+      var dates = data.sites
+        .map(function (s) { return s && typeof s.updated === 'string' ? s.updated : ''; })
+        .filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); });
+      dates.sort();
+      var latestDate = dates.length > 0 ? dates[dates.length - 1] : '';
+      if (!latestDate) {
+        var logs = Array.isArray(data.changelog) ? data.changelog : [];
+        latestDate = logs.length > 0 && logs[0].date ? logs[0].date : '—';
+      }
       els.introUpdated.textContent = latestDate;
       els.introUpdated.setAttribute('datetime', latestDate === '—' ? '' : latestDate);
     }
