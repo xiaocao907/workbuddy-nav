@@ -57,8 +57,8 @@ window.NAV_DATA = {
       "updated": "2026-12-02",
       "health": {
         "status": "ok",
-        "lastChecked": "2026-12-07",
-        "detail": "HTTP 200 · 2026-12-07 17:34 CST"
+        "lastChecked": "2026-12-14",
+        "detail": "HTTP 200 · 2026-12-14 23:23 CST"
       }
     }
   ],
