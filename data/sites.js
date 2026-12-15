@@ -54,7 +54,7 @@ window.NAV_DATA = {
       ],
       "status": "online",
       "featured": true,
-      "updated": "2026-12-02",
+      "updated": "2026-12-10",
       "health": {
         "status": "ok",
         "lastChecked": "2026-12-14",
