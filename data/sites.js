@@ -60,9 +60,34 @@ window.NAV_DATA = {
         "lastChecked": "2026-12-14",
         "detail": "HTTP 200 · 2026-12-14 23:23 CST"
       }
+    },
+    {
+      "id": "packing-calculator",
+      "name": "标准包装自动装箱工具 · 护肤品外箱版",
+      "desc": "跨境电商护肤品外箱自动装箱计算：单品容量与整单多SKU装箱、方案择优对比、3D堆叠视图，可导出装箱复核报告；本地单文件、断网可用、口径可追溯。",
+      "url": "https://packing-calculator-75987.app.workbuddy.host/?sharecode=7USER675GU",
+      "source": "workbuddy",
+      "category": "效率工具",
+      "tags": [
+        "装箱",
+        "包装",
+        "护肤品",
+        "外箱",
+        "计算",
+        "跨境电商",
+        "3D视图"
+      ],
+      "status": "online",
+      "featured": false,
+      "updated": "2026-12-15",
+      "note": ""
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-15",
+      "text": "新增「标准包装自动装箱工具 · 护肤品外箱版」"
+    },
     {
       "date": "2026-11-29",
       "text": "新增「跨境护肤品选品决策看板」"
