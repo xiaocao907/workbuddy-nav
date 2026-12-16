@@ -65,8 +65,8 @@ window.NAV_DATA = {
       "id": "packing-calculator",
       "name": "标准包装自动装箱工具 · 护肤品外箱版",
       "desc": "跨境电商护肤品外箱自动装箱计算：单品容量与整单多SKU装箱、方案择优对比、3D堆叠视图，可导出装箱复核报告；本地单文件、断网可用、口径可追溯。",
-      "url": "https://packing-calculator-75987.app.workbuddy.host/?sharecode=7USER675GU",
-      "source": "workbuddy",
+      "url": "https://xiaocao907.github.io/packing-tool/",
+      "source": "github",
       "category": "效率工具",
       "tags": [
         "装箱",
