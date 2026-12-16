@@ -2,7 +2,7 @@
 
 一个用于汇总、管理和对外分享功能型网站的静态导航页。支持搜索、分类、来源与状态筛选。
 
-**正式入口（GitHub Pages）**：https://xiaocao907.github.io/workbuddy-nav/
+**正式入口（GitHub Pages）**：https://xiaocao907.github.io/
 **备用入口（WorkBuddy 发布）**：https://workbuddy-nav.app.workbuddy.host/?sharecode=SAIZ456I72
 
 ## 一句话同步（推荐用法）
@@ -37,6 +37,31 @@ scripts/health_check.py  链接健康检查脚本
 - **重要**：`fail` 只表示「本次探测未得到成功响应」，**不代表站点已下线**。可能是网络抖动、临时维护或分享链接过期。请人工确认后再决定是否把 `status` 改为 `offline`，脚本不会自动下线任何站点。
 - **本地手动检查**：`python scripts/health_check.py --dry-run`（只看结果不改文件），去掉 `--dry-run` 则写回数据文件。
 - **不污染变更记录**：健康检查只更新 `health` 字段，**不会**写入 `changelog`——保证首页「最近更新」始终反映真实的内容变更，而不是每周的检查日期。脚本强制使用 LF 换行，Windows 本地与 Linux 云端写出的字节一致，避免每周产生整文件的大 diff。
+
+### 检查结果邮件通知（自动）
+
+每次检查完成后会发一封 HTML 邮件，主题带「正常 N / 异常 N」，正文含异常站点表格和「查看完整报告」链接。邮件内容由 Actions 直接生成，不依赖第三方推送服务。
+
+**一次性配置（在 GitHub 网页操作）**：
+
+1. 打开 https://github.com/xiaocao907/xiaocao907.github.io/settings/secrets/actions ，添加以下 Secrets：
+
+   | Secret 名称 | 值 | 必填 |
+   |-------------|-----|------|
+   | `MAIL_USER` | 发件邮箱地址，如 `yourname@qq.com` | 是 |
+   | `MAIL_PASSWORD` | 邮箱的 **SMTP 授权码**（不是登录密码） | 是 |
+   | `MAIL_TO` | 收件邮箱；留空则默认发给发件邮箱自己 | 否 |
+   | `MAIL_SMTP_HOST` | 自定义 SMTP 主机；QQ/163/Gmail/Outlook 会自动识别，其他邮箱才需要填 | 否 |
+
+2. **获取 SMTP 授权码**：QQ 邮箱在「设置 → 账户 → POP3/IMAP/SMTP 服务」开启 SMTP 后生成授权码；163 邮箱在「设置 → POP3/SMTP/IMAP」开启并新增授权密码。
+
+3. 更新工作流文件：把项目 `deliverables/health-check-with-email.yml` 的内容复制到 https://github.com/xiaocao907/xiaocao907.github.io/edit/main/.github/workflows/health-check.yml ，提交即可。
+
+4. 验证：打开 https://github.com/xiaocao907/xiaocao907.github.io/actions ，手动点 **Run workflow** 触发一次，检查邮箱是否收到。
+
+**状态（2026-11-30 已验证）**：`MAIL_USER` / `MAIL_PASSWORD` 两个 Secret 已配置，收件邮箱为 `907162145@qq.com`；手动触发运行 `success`，HTML 邮件已成功送达。
+
+**说明**：未配置 `MAIL_USER` / `MAIL_PASSWORD` 时，邮件步骤会自动跳过，不影响健康检查本身。凭据只存在 GitHub 加密 Secrets 里，不写入仓库文件。
 
 页面门面说明：
 
@@ -117,14 +142,14 @@ note: "已由「新工具名称」替代"
 
 ## GitHub Pages 与独立域名
 
-GitHub Pages 已开启，仓库 `xiaocao907/workbuddy-nav` 的 `main` 分支根目录为站点源，正式地址 `https://xiaocao907.github.io/workbuddy-nav/`。
+GitHub Pages 已开启，仓库 `xiaocao907/xiaocao907.github.io` 的 `main` 分支根目录为站点源，正式地址 `https://xiaocao907.github.io/`。
 
 **一句话同步如何推送**：系统使用细粒度 PAT（仅授权 `workbuddy-nav` 仓库的 Contents 读写）通过 GitHub API 更新 `data/sites.js`，Pages 自动构建；不需要你手动上传文件。令牌存在环境变量中，不写入项目文件。
 
 ### 绑定独立域名（需要你操作）
 
 1. 在域名服务商的 DNS 设置添加一条 `CNAME` 记录：主机填 `nav`（或你想用的子域名），值填 `xiaocao907.github.io`。
-2. 打开 https://github.com/xiaocao907/workbuddy-nav/settings/pages ，在「自定义域」输入框填你的完整域名（如 `nav.example.com`），点保存。GitHub 会自动在仓库根目录创建 `CNAME` 文件。
+2. 打开 https://github.com/xiaocao907/xiaocao907.github.io/settings/pages ，在「自定义域」输入框填你的完整域名（如 `nav.example.com`），点保存。GitHub 会自动在仓库根目录创建 `CNAME` 文件。
 3. 把 `index.html` 中 `og:url` 和 `og:image` / `twitter:image` 的域名部分改成真实域名并提交（缩略图文件本身不用改）。
 4. 勾选「强制 HTTPS」，GitHub Pages 会自动签发证书（通常几分钟内生效）。
 
