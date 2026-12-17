@@ -1,6 +1,6 @@
-# WorkBuddy 功能站点导航
+# 广州储美内部员工专用工具箱
 
-一个用于汇总、管理和对外分享功能型网站的静态导航页。支持搜索、分类、来源与状态筛选。
+一个用于汇总、管理内部功能型工具的静态导航页。支持搜索、分类、来源与状态筛选。
 
 **正式入口（GitHub Pages）**：https://xiaocao907.github.io/
 **备用入口（WorkBuddy 发布）**：https://workbuddy-nav.app.workbuddy.host/?sharecode=SAIZ456I72
