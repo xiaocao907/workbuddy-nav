@@ -28,7 +28,6 @@
     searchInput: byId('searchInput'),
     clearSearch: byId('clearSearch'),
     statusFilters: byId('statusFilters'),
-    sourceFilters: byId('sourceFilters'),
     categoryFilters: byId('categoryFilters'),
     resultInfo: byId('resultInfo'),
     resetFilters: byId('resetFilters'),
@@ -50,11 +49,6 @@
     maintenance: '维护中',
     offline: '已下线'
   };
-  var SOURCE_LABEL = {
-    workbuddy: 'WorkBuddy',
-    github: 'GitHub',
-    other: '其他'
-  };
   var HEALTH_LABEL = {
     ok: '链接正常',
     fail: '链接异常',
@@ -65,7 +59,6 @@
   var state = {
     keyword: '',
     status: 'online',
-    source: 'all',
     category: 'all'
   };
 
@@ -200,24 +193,6 @@
     });
     renderFilterGroup(els.statusFilters, 'status', statusOptions);
 
-    var sources = uniqueValues('source');
-    var sourceOptions = [{ label: '全部', value: 'all' }];
-    sources.forEach(function (key) {
-      sourceOptions.push({
-        label: SOURCE_LABEL[key] || key,
-        value: key,
-        count: data.sites.filter(function (s) { return s.source === key; }).length
-      });
-    });
-    // 固定来源顺序：WorkBuddy → GitHub → 其他
-    var order = ['workbuddy', 'github', 'other'];
-    sourceOptions.sort(function (a, b) {
-      if (a.value === 'all') { return -1; }
-      if (b.value === 'all') { return 1; }
-      return order.indexOf(a.value) - order.indexOf(b.value);
-    });
-    renderFilterGroup(els.sourceFilters, 'source', sourceOptions);
-
     var categories = uniqueValues('category');
     var categoryOptions = [{ label: '全部', value: 'all' }];
     categories.forEach(function (name) {
@@ -245,7 +220,7 @@
       }
       var group = chip.getAttribute('data-group');
       var value = chip.getAttribute('data-value');
-      if (group === 'status' || group === 'source' || group === 'category') {
+      if (group === 'status' || group === 'category') {
         state[group] = value;
         syncHash();
         render();
@@ -254,9 +229,8 @@
   }
 
   function updateChipStates() {
-    ['status', 'source', 'category'].forEach(function (group) {
-      var container = group === 'status' ? els.statusFilters :
-        group === 'source' ? els.sourceFilters : els.categoryFilters;
+    ['status', 'category'].forEach(function (group) {
+      var container = group === 'status' ? els.statusFilters : els.categoryFilters;
       if (!container) {
         return;
       }
@@ -278,10 +252,9 @@
       return true;
     }
 
-    var sourceText = SOURCE_LABEL[site.source] || site.source || '';
     var statusText = STATUS_LABEL[site.status] || site.status || '';
     var tagText = Array.isArray(site.tags) ? site.tags.join(' ') : '';
-    var haystack = [site.name, site.desc, site.category, sourceText, statusText, tagText, site.note]
+    var haystack = [site.name, site.desc, site.category, statusText, tagText, site.note]
       .filter(function (part) { return typeof part === 'string'; })
       .join(' ')
       .toLowerCase();
@@ -295,9 +268,6 @@
   function getVisibleSites() {
     return data.sites.filter(function (site) {
       if (state.status !== 'all' && site.status !== state.status) {
-        return false;
-      }
-      if (state.source !== 'all' && site.source !== state.source) {
         return false;
       }
       if (state.category !== 'all' && site.category !== state.category) {
@@ -361,7 +331,6 @@
     var badges = document.createElement('div');
     badges.className = 'card-badges';
     badges.appendChild(makeBadge(STATUS_LABEL[site.status] || site.status, site.status));
-    badges.appendChild(makeBadge(SOURCE_LABEL[site.source] || site.source || '其他', site.source || 'other'));
     if (site.category) {
       var catBadge = document.createElement('span');
       catBadge.className = 'badge badge-other';
@@ -444,9 +413,6 @@
     if (state.status !== 'online') {
       parts.push('status=' + encodeURIComponent(state.status));
     }
-    if (state.source !== 'all') {
-      parts.push('source=' + encodeURIComponent(state.source));
-    }
     if (state.category !== 'all') {
       parts.push('category=' + encodeURIComponent(state.category));
     }
@@ -464,14 +430,12 @@
     var params = new URLSearchParams(hash);
     var q = params.get('q');
     var status = params.get('status');
-    var source = params.get('source');
     var category = params.get('category');
 
     if (q !== null) { state.keyword = q; }
     if (status !== null && ['all', 'online', 'maintenance', 'offline'].indexOf(status) !== -1) {
       state.status = status;
     }
-    if (source !== null) { state.source = source; }
     if (category !== null) { state.category = category; }
 
     if (els.searchInput) {
@@ -506,7 +470,7 @@
     }
 
     var hasFilter = state.keyword !== '' || state.status !== 'online' ||
-      state.source !== 'all' || state.category !== 'all';
+      state.category !== 'all';
     if (els.resetFilters) {
       els.resetFilters.hidden = !hasFilter;
     }
@@ -520,7 +484,6 @@
   function resetAll() {
     state.keyword = '';
     state.status = 'online';
-    state.source = 'all';
     state.category = 'all';
     if (els.searchInput) {
       els.searchInput.value = '';
@@ -565,7 +528,6 @@
   }
 
   bindFilterGroup(els.statusFilters);
-  bindFilterGroup(els.sourceFilters);
   bindFilterGroup(els.categoryFilters);
 
   // 按 / 快速聚焦搜索框（输入框内不拦截）
