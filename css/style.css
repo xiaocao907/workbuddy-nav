@@ -163,12 +163,9 @@ a {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 72px;
+  height: 72px;
   flex: 0 0 auto;
-  border-radius: 13px;
-  overflow: hidden;
-  background: #fff;
 }
 .brand-mark img {
   display: block;
