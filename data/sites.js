@@ -79,7 +79,7 @@ window.NAV_DATA = {
       ],
       "status": "online",
       "featured": false,
-      "updated": "2026-12-15",
+      "updated": "2026-12-17",
       "note": ""
     }
   ],
