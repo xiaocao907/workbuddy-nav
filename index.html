@@ -28,7 +28,23 @@
   <title>广州储美内部员工专用工具箱</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="auth-locked">
+  <!-- 登录门：仅挡住外人随手打开，不是安全鉴权 -->
+  <div class="login-gate" id="loginGate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <form class="login-card" id="loginForm">
+      <img src="assets/logo.png" alt="" width="64" height="64">
+      <h2 id="loginTitle">广州储美内部员工专用工具箱</h2>
+      <p class="login-sub">请使用内部账号登录</p>
+      <label class="sr-only" for="loginUser">账号</label>
+      <input type="text" id="loginUser" placeholder="账号" autocomplete="username" required>
+      <label class="sr-only" for="loginPass">密码</label>
+      <input type="password" id="loginPass" placeholder="密码" autocomplete="current-password" required>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <button type="submit" class="primary-btn login-submit">登录</button>
+      <p class="login-hint">账号由维护者统一分配，不开放注册</p>
+    </form>
+  </div>
+
   <a class="skip-link" href="#mainContent">跳到主要内容</a>
 
   <div class="app-shell">
@@ -45,6 +61,7 @@
         </div>
         <div class="header-actions">
           <span class="site-count" id="siteCount" aria-live="polite"></span>
+          <button type="button" class="text-btn" id="logoutBtn" hidden>退出</button>
           <button type="button" class="icon-btn" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">
             <span id="themeIcon" aria-hidden="true">☀</span>
           </button>
@@ -107,6 +124,8 @@
 
   <!-- 数据文件用普通 script 加载：本地 file:// 打开与线上部署都能工作 -->
   <script src="data/sites.js"></script>
+  <script src="js/accounts.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
