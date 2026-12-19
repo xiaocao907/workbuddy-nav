@@ -81,9 +81,33 @@ window.NAV_DATA = {
       "featured": false,
       "updated": "2026-12-17",
       "note": ""
+    },
+    {
+      "id": "oem-lead-workbench",
+      "name": "自媒体工作台（护肤品版本）",
+      "desc": "护肤品代工 B2B 自媒体运营工作台：多平台作品数据总览（互动/留资/发布节奏）、选题池与执行看板、红狐热点选题参考、工厂资料卡，数据本地存储。",
+      "url": "https://oem-lead-workbench.app.workbuddy.host/?sharecode=E35OV7FKTV",
+      "source": "workbuddy",
+      "category": "内容运营",
+      "tags": [
+        "自媒体",
+        "护肤品",
+        "代工",
+        "B2B",
+        "选题",
+        "留资"
+      ],
+      "status": "online",
+      "featured": false,
+      "updated": "2026-12-19",
+      "note": ""
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "text": "新增「自媒体工作台（护肤品版本）」"
+    },
     {
       "date": "2026-12-15",
       "text": "新增「标准包装自动装箱工具 · 护肤品外箱版」"
