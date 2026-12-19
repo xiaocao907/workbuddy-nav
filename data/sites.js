@@ -84,7 +84,7 @@ window.NAV_DATA = {
     },
     {
       "id": "oem-lead-workbench",
-      "name": "自媒体工作台（护肤品版本）",
+      "name": "《半成品》自媒体工作台（护肤品版本）",
       "desc": "护肤品代工 B2B 自媒体运营工作台：多平台作品数据总览（互动/留资/发布节奏）、选题池与执行看板、红狐热点选题参考、工厂资料卡，数据本地存储。",
       "url": "https://oem-lead-workbench.app.workbuddy.host/?sharecode=E35OV7FKTV",
       "source": "workbuddy",
